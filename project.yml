@@ -1,0 +1,22 @@
+name: NutriTrack
+options:
+  bundleIdPrefix: com.nutritrack
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  NutriTrack:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        excludes:
+          - "*.yml"
+          - "*.yaml"
+          - "*.md"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: NutriTrack
+        UILaunchScreen: {}
+        NSCameraUsageDescription: "NutriTrack a besoin de la caméra pour analyser tes plats et estimer les macronutriments."
+        NSPhotoLibraryUsageDescription: "NutriTrack a besoin d'accéder à tes photos pour analyser tes repas."
