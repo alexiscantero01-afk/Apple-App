@@ -1,0 +1,31 @@
+workflows:
+  ios-unsigned-build:
+    name: Build NutriTrack iOS
+    max_build_duration: 30
+    environment:
+      xcode: latest
+    scripts:
+      - name: Install XcodeGen
+        script: |
+          brew install xcodegen
+      - name: Generate Xcode Project
+        script: |
+          xcodegen generate
+      - name: Build Unsigned IPA
+        script: |
+          xcodebuild build \
+            -project NutriTrack.xcodeproj \
+            -scheme NutriTrack \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CONFIGURATION_BUILD_DIR=$CM_BUILD_DIR/build
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r $CM_BUILD_DIR/build/NutriTrack.app Payload/
+          zip -r NutriTrack.ipa Payload
+    artifacts:
+      - NutriTrack.ipa
