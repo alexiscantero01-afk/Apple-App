@@ -1,0 +1,24 @@
+import SwiftUI
+import SwiftData
+
+@main
+struct NutriTrackApp: App {
+    var body: some Scene {
+        WindowGroup { RootView() }
+            .modelContainer(for: [FoodItem.self, DailyTarget.self, WeightEntry.self])
+    }
+}
+
+struct RootView: View {
+    @Environment(\.modelContext) private var context
+    @Query private var targets: [DailyTarget]
+
+    var body: some View {
+        TabView {
+            FoodLogView().tabItem { Label("Journal", systemImage: "fork.knife") }
+            TrendsView().tabItem { Label("Tendances", systemImage: "chart.xyaxis.line") }
+        }
+        .tint(.primary)
+        .task { if targets.isEmpty { context.insert(DailyTarget()) } }
+    }
+}
