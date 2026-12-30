@@ -11,21 +11,15 @@ workflows:
       - name: Generate Xcode Project
         script: |
           xcodegen generate
-      - name: Build Unsigned IPA
+      - name: Build for Simulator
         script: |
           xcodebuild build \
             -project NutriTrack.xcodeproj \
             -scheme NutriTrack \
-            -configuration Release \
-            -sdk iphoneos \
-            CODE_SIGN_IDENTITY="" \
-            CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_ALLOWED=NO \
-            CONFIGURATION_BUILD_DIR=$CM_BUILD_DIR/build
-      - name: Package IPA
-        script: |
-          mkdir -p Payload
-          cp -r $CM_BUILD_DIR/build/NutriTrack.app Payload/
-          zip -r NutriTrack.ipa Payload
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            CONFIGURATION_BUILD_DIR=$CM_BUILD_DIR/sim_build
+          cd $CM_BUILD_DIR/sim_build && zip -r $CM_BUILD_DIR/NutriTrack-Simulator.zip NutriTrack.app
     artifacts:
-      - NutriTrack.ipa
+      - NutriTrack-Simulator.zip
